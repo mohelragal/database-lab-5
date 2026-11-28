@@ -1,0 +1,44 @@
+LAB 4 + LAB 5 PART II — START HERE
+==================================
+
+This is one cumulative project. Lab 5 extends the Lab 4 library database.
+The website contains all six Lab 4 pages and all six Lab 5 pages.
+
+IMPORTANT: Use ONLY the updated Lab 5 database scripts below. They already
+include all six Lab 4 tables and seed data, plus the Lab 5 REVIEW table and
+review seed data. Do not run an older Lab 4 DDL/DML after these scripts.
+
+1) Open MySQL Workbench and connect to your MySQL Server (8.0.31 or newer).
+2) Open and execute problem2_DDL.sql.
+   WARNING: It drops and recreates the library database.
+3) Open and execute problem2_DML.sql ONCE.
+4) Open and execute problem2_Verify.sql. Confirm 7 tables and 12 reviews.
+5) Optional: execute problem2_Lab4_Queries.sql to test the Lab 4 pages' SQL.
+6) Optional: execute problem2_Queries.sql to test the Lab 5 pages' SQL.
+
+RUN THE WEBSITE (Windows / VS Code)
+-----------------------------------
+1) Open this folder (lab5-2304246) in VS Code.
+2) Open Terminal > New Terminal, then run:
+
+   cd website
+   python -m pip install -r requirements.txt
+   Copy-Item .env.example .env
+
+3) Open website/.env. Set DB_PASSWORD to your MySQL password. Keep DB_USER=root
+   if that is your MySQL username. Save the file. Never upload .env to GitHub.
+4) Start the website:
+
+   python app.py
+
+5) Open http://127.0.0.1:5000 in your browser. Keep the terminal open.
+6) Press Ctrl+C in the terminal to stop the website.
+
+If you have already created website/.env, do not overwrite it; just check its
+MySQL credentials. You do not need to reinstall packages or recreate the
+library database every time you start the website.
+
+SCOPE
+-----
+This ZIP is the combined Lab 4 + Lab 5 Part II / Problem 2 project. Lab 5
+Problem 1 / Part I answer files are not included.

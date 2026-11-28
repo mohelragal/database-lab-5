@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Lab 5 F2.2 Never Borrowed{% endblock %}
+{% block content %}
+<div class="heading"><span class="eyebrow">Lab 5 · F2.2 · NOT EXISTS</span><h1>Never borrowed</h1><p>Books and members with no loan history. These results should match the Lab 4 LEFT JOIN page.</p></div>
+<section class="panel"><h2>(a) Books never borrowed</h2><div class="table-scroll"><table><thead><tr><th>Book ID</th><th>Title</th></tr></thead><tbody>
+{% for b in books %}<tr><td>{{ b.book_id }}</td><td>{{ b.title }}</td></tr>{% else %}<tr><td colspan="2" class="empty">Every book has been borrowed.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><h2>(b) Members with no loans</h2><div class="table-scroll"><table><thead><tr><th>Member</th><th>Email</th></tr></thead><tbody>
+{% for m in members %}<tr><td>{{ m.name }}</td><td>{{ m.email }}</td></tr>{% else %}<tr><td colspan="2" class="empty">Every member has borrowed a book.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

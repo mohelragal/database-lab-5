@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Lab 5 F2.3 Best Category{% endblock %}
+{% block content %}
+<div class="heading"><span class="eyebrow">Lab 5 · F2.3 · Correlated subqueries</span><h1>Best of each category</h1><p>Compare a book price with the highest and average price in its own category.</p></div>
+<section class="panel"><h2>(a) Most expensive book in each category</h2><p class="small-intro">If multiple books share the highest price, all are shown.</p><div class="table-scroll"><table><thead><tr><th>Category</th><th>Book</th><th class="number">Price</th></tr></thead><tbody>
+{% for b in expensive %}<tr><td>{{ b.category }}</td><td>{{ b.title }}</td><td class="number">{{ b.price|money }}</td></tr>{% else %}<tr><td colspan="3" class="empty">No books found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><h2>(b) Books above their category's average</h2><div class="table-scroll"><table><thead><tr><th>Category</th><th>Book</th><th class="number">Price</th></tr></thead><tbody>
+{% for b in above_category %}<tr><td>{{ b.category }}</td><td>{{ b.title }}</td><td class="number">{{ b.price|money }}</td></tr>{% else %}<tr><td colspan="3" class="empty">No books found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

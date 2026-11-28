@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Lab 5 F2.1 Above Average{% endblock %}
+{% block content %}
+<div class="heading"><span class="eyebrow">Lab 5 · F2.1 · Scalar subquery</span><h1>Books above the library average</h1><p>Books priced above the average for all books, sorted from highest to lowest price.</p></div>
+<section class="panel"><div class="table-scroll"><table><thead><tr><th>Book title</th><th class="number">Price</th><th class="number">Library average price</th></tr></thead><tbody>
+{% for b in books %}<tr><td>{{ b.title }}</td><td class="number">{{ b.price|money }}</td><td class="number">{{ b.library_average_price|money }}</td></tr>{% else %}<tr><td colspan="3" class="empty">No books are above the average.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

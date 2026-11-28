@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Lab 5 F2.4 Active Members{% endblock %}
+{% block content %}
+<div class="heading"><span class="eyebrow">Lab 5 · F2.4 · Derived table + EXISTS</span><h1>Active members &amp; authors</h1><p>The average includes members with no loans.</p></div>
+<div class="stats one-stat"><div class="stat"><span>Average number of loans per member</span><strong>{{ average.average_loans_per_member|money }}</strong></div></div>
+<section class="panel"><h2>(a) Members who borrowed more than average</h2><div class="table-scroll"><table><thead><tr><th>Member</th><th class="number">Loans</th><th class="number">Average loans per member</th></tr></thead><tbody>
+{% for m in members %}<tr><td>{{ m.member }}</td><td class="number">{{ m.loan_count }}</td><td class="number">{{ m.average_loans_per_member|money }}</td></tr>{% else %}<tr><td colspan="3" class="empty">No members are above the average.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><h2>(b) Authors whose books have been borrowed</h2><div class="table-scroll"><table><thead><tr><th>Author</th></tr></thead><tbody>
+{% for a in authors %}<tr><td>{{ a.author }}</td></tr>{% else %}<tr><td class="empty">No authors have borrowed books yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

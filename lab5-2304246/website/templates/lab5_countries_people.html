@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Lab 5 F2.6 Countries & People{% endblock %}
+{% block content %}
+<div class="heading"><span class="eyebrow">Lab 5 · F2.6 · UNION + INTERSECT + EXCEPT</span><h1>Countries &amp; people</h1><p>Set operations on author and publisher countries, and one combined list of people.</p></div>
+<section class="panel"><h2>(a) All author and publisher countries (UNION)</h2><div class="table-scroll"><table><thead><tr><th>Country</th></tr></thead><tbody>{% for r in all_countries %}<tr><td>{{ r.country }}</td></tr>{% else %}<tr><td class="empty">No countries found.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>(b) Countries with both authors and publishers (INTERSECT)</h2><div class="table-scroll"><table><thead><tr><th>Country</th></tr></thead><tbody>{% for r in both_countries %}<tr><td>{{ r.country }}</td></tr>{% else %}<tr><td class="empty">No matching countries.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>(c) Author countries with no publisher (EXCEPT)</h2><div class="table-scroll"><table><thead><tr><th>Country</th></tr></thead><tbody>{% for r in author_only %}<tr><td>{{ r.country }}</td></tr>{% else %}<tr><td class="empty">No countries found.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>(d) Authors and members (UNION ALL)</h2><div class="table-scroll"><table><thead><tr><th>Name</th><th>Type</th></tr></thead><tbody>{% for r in people %}<tr><td>{{ r.name }}</td><td><span class="tag">{{ r.type }}</span></td></tr>{% else %}<tr><td colspan="2" class="empty">No people found.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

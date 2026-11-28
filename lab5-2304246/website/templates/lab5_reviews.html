@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Lab 5 F2.5 Reviews{% endblock %}
+{% block content %}
+<div class="heading"><span class="eyebrow">Lab 5 · F2.5 · LEFT JOIN + CASE + COALESCE + HAVING</span><h1>Book reviews</h1><p>Average ratings, review counts, and labels for every book, including books without reviews.</p></div>
+<section class="panel"><h2>(a) Ratings for all books</h2><div class="table-scroll"><table><thead><tr><th>Book</th><th class="number">Reviews</th><th class="number">Average rating</th><th>Rating label</th></tr></thead><tbody>
+{% for b in summary %}<tr><td>{{ b.title }}</td><td class="number">{{ b.review_count }}</td><td class="number">{{ b.average_rating|money }} / 5</td><td><span class="tag {% if b.rating_label == 'Excellent' %}good{% elif b.rating_label == 'Fair' %}fair{% elif b.rating_label == 'No review' %}none{% endif %}">{{ b.rating_label }}</span></td></tr>{% else %}<tr><td colspan="4" class="empty">No books found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><h2>(b) Books rated above the overall review average</h2><div class="table-scroll"><table><thead><tr><th>Book</th><th class="number">Average rating</th></tr></thead><tbody>
+{% for b in above_global %}<tr><td>{{ b.title }}</td><td class="number">{{ b.average_rating|money }} / 5</td></tr>{% else %}<tr><td colspan="2" class="empty">No books are above the overall review average.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
